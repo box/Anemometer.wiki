@@ -14,6 +14,21 @@ The easiest way to use the API is to customize a table report the way you want i
 
 ![Graph Search](https://github.com/box/Anemometer/wiki/img/permalink.png)
 
+This is a great feature to use in combination with relative dates, explained below.
+
+# Relative Date Ranges
+
+When saving reports it's often needed that you don't want to see on specific time period like April 1st to April 5th, but you want to load the report and always show dates relative to the current time, such as "the last 7 days until now."  This feature is supported, but it's not easily accesible via the search form.
+
+### How to use it
+
+All you have to do is modify the URL, and change the &dimension-ts_min_start= and &dimension-ts_min_end= properties.  Valid values are defined by the [Php Relative Date Format](http://www.php.net/manual/en/datetime.formats.relative.php) such as '-7 day' or 'last Thursday'.
+
+For example you might use:
+*  &dimension-ts_min_start=-7+day&dimension-ts_min_end=now (last 7 days)
+*  &dimension-ts_min_start=last+Thursday&dimension-ts_min_end=now (Since last Thursday)
+*  &dimension-ts_min_start=first+day+of+-1+month&dimension-ts_min_end=last+day+of+-1+month (Last full month)
+
 # Display a column for each Hostname
 
 Pivot tables are used to turn columns into rows.  This is useful in the case where you want to see a particular stat for a query, but see the value for each server it was collected from in your system.  For example you might want to see if the number of occurrences (ts_cnt) is different on different hosts, and compare them easily.
@@ -28,16 +43,3 @@ Take the URL for any table report, and append the following value:
 Where {column} is the value you want to see for each host. For example:
 * &dimension-pivot-hostname=ts_cnt
 * &dimension-pivot-hostname=query_time_avg
-
-# Relative Date Ranges
-
-When saving reports it's often needed that you don't want to see on specific time period like April 1st to April 5th, but you want to load the report and always show dates relative to the current time, such as "the last 7 days until now."  This feature is supported, but it's not easily accesible via the search form.
-
-### How to use it
-
-All you have to do is modify the URL, and change the &dimension-ts_min_start= and &dimension-ts_min_end= properties.  Valid values are defined by the [Php Relative Date Format](http://www.php.net/manual/en/datetime.formats.relative.php) such as '-7 day' or 'last Thursday'.
-
-For example you might use:
-*  &dimension-ts_min_start=-7+day&dimension-ts_min_end=now (last 7 days)
-*  &dimension-ts_min_start=last+Thursday&dimension-ts_min_end=now (Since last Thursday)
-*  &dimension-ts_min_start=first+day+of+-1+month&dimension-ts_min_end=last+day+of+-1+month (Last full month)
