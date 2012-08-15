@@ -13,7 +13,7 @@ To set up Anemometer to query any MySQL 5.6 directly, just add a new datasource 
     $conf['datasources']['<your datasource name>'] = array(
 	'host'	=> '<your server hostname>',
 	'port'	=> 3306,
-	'db'	=> 'performance_schema',
+	'db'	=> 'performance_schema',     // this must stay the same
 	'user'	=> '<your mysql user>',
 	'password' => '<your mysql password>',
 	'tables' => array(
@@ -32,9 +32,41 @@ The section below will explain how you can use this data to set up tracking hist
 
 ## Creating History Tables
 
-There are N steps required to set this up:
+There are 3 steps required to set this up:
 
 1. Create the history tables
 2. Install the collection script
 3. Set up the datasource
 
+### 1. Create the history tables
+
+There's a different install sql file for these new tables.  Just run [mysql56-install.sql](https://github.com/box/Anemometer/blob/master/mysql56-install.sql) against your database:
+
+    mysql -u<user> -p < mysql56-install.sql
+
+This will create a database called `slow_query_log` and two tables called `events_statements` and `events_statements_history`.  These tables are analogous to the `global_query_review` and `global_query_review_history` tables respectively.
+
+### 2. Install the collection script
+
+There are a [series of SQL statements](https://github.com/box/Anemometer/blob/master/mysql56-save_history.sql) needed to capture the current data from performance_schema, save it to the `events_statements` and `events_statements_history` tables, and the reset the statistics.  These will need to be run at regular intervals to create the history of data.  It can be as simple as a cron job:
+
+    */10 * * * * mysql <  mysql56-save_history.sql
+
+Since this script is pure SQL, you could also set it up using the [event scheduler](http://dev.mysql.com/doc/refman/5.1/en/events.html) built into mysql.
+
+### 3. Create the Datasource
+
+The datasource looks similar to the others; you can set it up in the exact same way as the others -- by only changing a few values specific to your system.
+
+    $conf['datasources']['<your datasource name>'] = array(
+        'host'  => '<your mysql host name>',
+        'port'  => 3306,
+        'db'    => 'slow_query_log',
+        'user'  => '<your mysql user name>',
+        'password' => '<your mysql password>',
+        'tables' => array(
+                'events_statements' => 'fact',
+                'events_statements_history' => 'dimension'
+        ),
+        'source_type' => 'performance_schema_history'
+    );
