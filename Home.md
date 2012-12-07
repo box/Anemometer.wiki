@@ -10,7 +10,7 @@ Ok, ok. Here's a quick tour of the app:
 
 ![Graph Search](https://github.com/box/Anemometer/wiki/img/graph_search.png)
 
-You can graph aggregate stats over time, and show the corresponding queries from that rage.  Then just click and drag to highlight a region and zoom in and the query results will automatically update.  This lets you quickly find hotspots and drill down to see exactly what was happening at that time.
+You can graph aggregate stats over time, and show the corresponding queries from that range.  Then just click and drag to highlight a region and zoom in and the query results will automatically update.  This lets you quickly find hotspots and drill down to see exactly what was happening at that time.
 
 ![Graph Search](https://github.com/box/Anemometer/wiki/img/report_table.png)
 
