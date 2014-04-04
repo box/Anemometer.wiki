@@ -27,3 +27,9 @@ All forms use HTTP GET, which means sharing graphs and saving reports is super s
 # Wow, How do I Install It?
 
 Just see the README in the project code for [Quickstart Instructions](https://github.com/box/Anemometer/blob/master/README.md)
+
+# Other resources
+
+Check out the [other pages](https://github.com/box/anemometer/wiki/_pages) of content we have. A select few are:
+* [Extra Features](https://github.com/box/Anemometer/wiki/Extra-Features)
+* [Using Performance Schema in MySQL 5.6](https://github.com/box/Anemometer/wiki/Using-PERFORMANCE_SCHEMA-in-MySQL-5.6)
