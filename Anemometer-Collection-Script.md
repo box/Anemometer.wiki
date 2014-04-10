@@ -35,7 +35,9 @@ password=superSecurePass
 Now you can run the script with:
 
 ```shell
-sudo scripts/anemometer_collect.sh --interval 30 --history-db-host=anemometer.example.com **--defaults-file=etc/anemometer.local.cnf**
+sudo scripts/anemometer_collect.sh --interval 30  \
+  --history-db-host=anemometer.example.com \
+  **--defaults-file=etc/anemometer.local.cnf**
 ```
 
 # Anemometer Digest Database Permissions
@@ -43,7 +45,10 @@ sudo scripts/anemometer_collect.sh --interval 30 --history-db-host=anemometer.ex
 Now that we've resolved the local permissions, there are the remote server which pt-query-digest which store its results.  We can specify a different defaults file option to use there:
 
 ```shell
-sudo scripts/anemometer_collect.sh --interval 30 --history-db-host=anemometer.example.com --defaults-file=etc/anemometer.local.cnf -- **--history-defaults-file=etc/anemometer.remote.cnf**
+sudo scripts/anemometer_collect.sh --interval 30 \
+  --history-db-host=anemometer.example.com  \
+  --defaults-file=etc/anemometer.local.cnf \
+  **--history-defaults-file=etc/anemometer.remote.cnf**
 ```
 
 # Using Cron
