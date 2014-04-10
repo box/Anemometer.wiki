@@ -7,7 +7,6 @@ However, it needs to have the correct database to which to connect so it can run
 Part of the configuration file contains a block which looks like this:
 
 ```php
-<?php
 $conf['plugins'] = array(
  
 	'show_create'	=> true,
@@ -36,12 +35,10 @@ $conf['plugins'] = array(
 		return $conn;
 	},
 );
-?>
 ```
 When you view a query in Anemometer the query details are passed to the plugin as the *$sample* argument.  The function needs to return an array which has the following fields:
 
 ```php
-<?php
 $conn = array();
 $conn['host']     = 'db.example.com';
 $conn['port']     = 3306
@@ -52,8 +49,6 @@ $conn['password'] = 'superSecurePass';
 So at a minimum you will have to define the *user* and *password* fields in the existing function:
 
 ```php
-<?php
 		$conn['user'] = 'root';
 		$conn['password'] = '';
-?>
 ```
