@@ -37,7 +37,7 @@ Now you can run the script with:
 ```shell
 sudo scripts/anemometer_collect.sh --interval 30  \
   --history-db-host=anemometer.example.com \
-  **--defaults-file=etc/anemometer.local.cnf**
+  --defaults-file=etc/anemometer.local.cnf
 ```
 
 # Anemometer Digest Database Permissions
@@ -48,7 +48,7 @@ Now that we've resolved the local permissions, there are the remote server which
 sudo scripts/anemometer_collect.sh --interval 30 \
   --history-db-host=anemometer.example.com  \
   --defaults-file=etc/anemometer.local.cnf \
-  **--history-defaults-file=etc/anemometer.remote.cnf**
+  --history-defaults-file=etc/anemometer.remote.cnf
 ```
 
 # Using Cron
