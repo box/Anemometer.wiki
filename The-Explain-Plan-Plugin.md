@@ -52,3 +52,23 @@ So at a minimum you will have to define the *user* and *password* fields in the 
 		$conn['user'] = 'root';
 		$conn['password'] = '';
 ```
+
+## Updating The Plugin
+
+To do this you'll have to have some knowledge of php.  The basics are that the *$sample* variable will contain a bunch of information you can use (all the data for that event from the _global_query_review_history_ table):
+
+```
+Array
+(
+    [hostname_max] => gtowey.local
+    [db_max] => test
+    [checksum] => 17174117975938943445
+    [sample] => select * from a
+    [ts_min] => 2014-04-10 15:53:46
+    [ts_max] => 2014-04-10 15:53:50
+    [ts_cnt] => 8
+    ...snip...
+)
+```
+
+That's what you have to work with;  If the host, port & database settings need to be different from the hostname_max and db_max settings, then you will have to provide a method to retrieve the correct info.
