@@ -1,5 +1,21 @@
 This is a sample script which will enable slow query log on a local mysql server for given period of time, then turn it off again and process the log with pt-query-digest and send it to the database where anemometer query data is stored.
 
+This script contains help info (use --help)
+```
+Usage: ./scripts/anemometer_collect.sh --interval <seconds>
+
+Options:
+	--socket -S              The mysql socket to use
+	--defaults-file          The defaults file to use for the client
+        --interval -i            The collection duration
+        --rate                   Set log_slow_rate_limit (For Percona MySQL Only)
+
+	--history-db-host	 Hostname of anemometer database server
+        --history-db-port        Port of anemometer database server
+        --history-db-name        Database name of anemometer database server (Default slow_query_log)
+        --history-defaults-file  Defaults file to pass to pt-query-digest for connecting to the remote anemometer database
+```
+
 # Basic Usage
 
 The script will find the slow query log location from the local server, enable the slow log, wait, then disable it again.  It also needs filesystem access to the mysql slow log file.  This is often run under sudo for that purpose.
