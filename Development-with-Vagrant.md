@@ -24,10 +24,14 @@ $ ln -s anemometer/vagrant/bootstrap.sh bootstrap.sh
 ```
 
 Create the virtual machine:
-`$ vagrant up`
+```
+$ vagrant up
+```
 
 Open anemometer in a browser!
-`http://localhost:8844/anemometer`
+````
+http://localhost:8844/anemometer
+```
 
 # What's next?
 
