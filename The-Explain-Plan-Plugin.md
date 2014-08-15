@@ -49,8 +49,14 @@ $conn['password'] = 'superSecurePass';
 So at a minimum you will have to define the *user* and *password* fields in the existing function:
 
 ```php
-		$conn['user'] = 'root';
-		$conn['password'] = '';
+		$conn['user'] = 'anemometer_explain';
+		$conn['password'] = 'superSecurePass';
+```
+
+In the above example we've told Anemometer to connect with the user `anemometer_explain`.  You can create this user on your databases which only needs SELECT privilege:
+
+```
+GRANT SELECT ON *.* TO 'anemometer_explain'@'%' IDENTIFIED BY 'superSecurePass';"
 ```
 
 ## Updating The Plugin
