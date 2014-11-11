@@ -54,6 +54,12 @@ There are a [series of SQL statements](https://github.com/box/Anemometer/blob/ma
 
 Since this script is pure SQL, you could also set it up using the [event scheduler](http://dev.mysql.com/doc/refman/5.1/en/events.html) built into mysql.
 
+Must be executed as root, because:
+
+    grant DELETE ON performance_schema.events_statements_summary_by_digest to 'anemometr_isp_pr';
+    ERROR 1142 (42000): DELETE, GRANT command denied to user 'root'@'localhost' for table 'events_statements_summary_by_digest'
+
+
 ### 3. Create the Datasource
 
 The datasource looks similar to the others; you can set it up in the exact same way as the others -- by only changing a few values specific to your system.
