@@ -53,6 +53,9 @@ There are a [series of SQL statements](https://github.com/box/Anemometer/blob/ma
     */10 * * * * mysql <  mysql56-save_history.sql
 
 Since this script is pure SQL, you could also set it up using the [event scheduler](http://dev.mysql.com/doc/refman/5.1/en/events.html) built into mysql.
+If you wish to use Event Scheduler, check if is turned on, because default state in MySQL 5.6 is OFF (http://dev.mysql.com/doc/refman/5.6/en/server-system-variables.html#sysvar_event_scheduler).
+
+   select @@global.event_scheduler;
 
 Must be executed as root, because:
 
