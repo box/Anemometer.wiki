@@ -2,7 +2,7 @@ There are a few "hidden" features that are not obviously available through the w
 
 # API
 
-Any search result can be requested through the API interface, which lets you get results in JSON format.  This makes it easy to build infrastructure around Amemonmeter. You might use it to build tools like:
+Any search result can be requested through the API interface, which lets you get results in JSON format.  This makes it easy to build infrastructure around Anemometer. You might use it to build tools like:
 * add an automated report that emails you when new or expensive queries are found in your live environment.
 * add hooks into your continuous integration system or unit tests that can use digested query stats to flag potential problems and give reports back to developers.
 
