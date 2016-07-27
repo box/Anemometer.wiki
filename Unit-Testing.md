@@ -9,4 +9,4 @@ or
      $ composer install
 
 # Run all PHPUnit tests
-     $ php test 
+     $ phpunit test 
