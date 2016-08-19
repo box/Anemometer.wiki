@@ -6,26 +6,14 @@ It's a way to create and manage virtual machine configuration so you can very qu
 
 Download and install both [VirtualBox](http://www.virtualbox.org/) and [Vagrant](http://www.vagrantup.com/)
 
-Create a directory:
-```
-$ mkdir vagrant
-$ cd vagrant
-```
-
 Clone Anemometer:
 ```
 $ git clone git@github.com:box/Anemometer.git anemometer
 ```
 
-Symlink the files vagrant needs:
-```
-$ ln -s  anemometer/vagrant/Vagrantfile Vagrantfile
-$ ln -s anemometer/vagrant/bootstrap.sh bootstrap.sh
-```
-
 Create the virtual machine:
 ```
-$ vagrant up
+$ cd vagrant && vagrant up
 ```
 
 Open anemometer in a browser!
