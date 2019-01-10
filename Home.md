@@ -1,7 +1,5 @@
 # What is Anemometer?
 
-test
-
 Anemometer is a tool for visualizing collected data from the MySQL Slow Query Log.  The name comes from the instrument in a weather station that measures wind speed.  SQL queries are like the wind -- ephemeral and hard to get a hold of.  Anemometer helps you get a handle on your queries; it makes it easier to figure out what to optimize and how to track performance over time.
 
 Anemometer relies on the [Percona Toolkit](http://www.percona.com/software/percona-toolkit/) to do the slow query log collection.  Specifically you can run [pt-query-digest](http://www.percona.com/doc/percona-toolkit/2.0/pt-query-digest.html).  To parse your slow logs and insert them into a database for reporting.
